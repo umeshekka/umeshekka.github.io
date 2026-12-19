@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +26,8 @@
             line-height: 1.7;
         }
 
+        /* Navigation */
+
         header {
             display: flex;
             justify-content: space-between;
@@ -33,11 +36,11 @@
             background: #111c32;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 100;
         }
 
         .logo {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             color: #38bdf8;
         }
@@ -52,31 +55,52 @@
             color: #38bdf8;
         }
 
-        section {
-            padding: 75px 10%;
-        }
+        /* Hero section */
 
         .hero {
-            min-height: 80vh;
+            min-height: 85vh;
+            padding: 70px 10%;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content .intro {
+            color: #38bdf8;
+            font-size: 18px;
         }
 
         .hero h1 {
-            font-size: clamp(35px, 6vw, 60px);
+            font-size: clamp(35px, 5vw, 55px);
             margin: 15px 0;
+            line-height: 1.2;
         }
 
         .hero h1 span {
             color: #38bdf8;
         }
 
+        .hero h3 {
+            margin-bottom: 15px;
+        }
+
         .hero p {
-            max-width: 650px;
             color: #94a3b8;
-            font-size: 18px;
+            font-size: 17px;
+        }
+
+        .profile-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 30px #0284c755;
         }
 
         .button {
@@ -89,16 +113,44 @@
             border-radius: 6px;
         }
 
+        .button:hover {
+            background: #0369a1;
+        }
+
+        /* Common sections */
+
+        section:not(.hero) {
+            padding: 75px 10%;
+        }
+
         h2 {
             font-size: 32px;
+            color: #38bdf8;
             margin-bottom: 25px;
+        }
+
+        /* About */
+
+        .about p {
+            max-width: 850px;
+            color: #cbd5e1;
+        }
+
+        /* Education */
+
+        .education-card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 4px solid #38bdf8;
+            max-width: 700px;
+        }
+
+        .education-card h3 {
             color: #38bdf8;
         }
 
-        .about p {
-            max-width: 800px;
-            color: #cbd5e1;
-        }
+        /* Skills */
 
         .skills {
             display: flex;
@@ -109,8 +161,11 @@
         .skills span {
             background: #1e293b;
             padding: 10px 20px;
-            border-radius: 5px;
+            border-radius: 6px;
+            border: 1px solid #334155;
         }
+
+        /* Projects */
 
         .projects {
             display: grid;
@@ -142,10 +197,18 @@
             text-decoration: none;
         }
 
+        /* Contact */
+
+        .contact p {
+            margin-bottom: 12px;
+        }
+
         .contact a {
             color: #38bdf8;
             text-decoration: none;
         }
+
+        /* Footer */
 
         footer {
             text-align: center;
@@ -154,83 +217,155 @@
             color: #94a3b8;
         }
 
-        @media (max-width: 600px) {
+        /* Mobile responsive */
+
+        @media (max-width: 700px) {
+
             header {
                 flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: 12px;
             }
 
             nav a {
-                margin: 0 7px;
+                margin: 0;
                 font-size: 14px;
             }
 
-            section {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 50px;
+            }
+
+            .profile-image {
+                width: 210px;
+                height: 210px;
+            }
+
+            section:not(.hero) {
                 padding: 55px 7%;
             }
         }
+
     </style>
 </head>
 
 <body>
 
     <!-- Navigation -->
+
     <header>
+
         <div class="logo">Umesh.</div>
 
         <nav>
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#education">Education</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
+
     </header>
 
+
     <!-- Home -->
+
     <section class="hero" id="home">
 
-        <p>Hello, welcome to my portfolio.</p>
+        <div class="hero-content">
 
-        <h1>I'm <span>Umesh Kumar Ekka</span></h1>
+            <p class="intro">Hello, I'm</p>
 
-        <h3>Computer Science Graduate | Technology Enthusiast</h3>
+            <h1>
+                Umesh <span>Kumar Ekka</span>
+            </h1>
 
-        <p>
-            Interested in Computer Science, Software Engineering,
-            Artificial Intelligence and emerging technologies.
-        </p>
+            <h3>Computer Science Graduate</h3>
 
-        <a href="#projects" class="button">
-            Explore My Work
-        </a>
+            <p>
+                Interested in Computer Science, Software Engineering,
+                Artificial Intelligence, Algorithms and emerging technologies.
+
+                I enjoy learning new concepts and building projects
+                that strengthen my technical knowledge.
+            </p>
+
+            <a href="#projects" class="button">
+                Explore My Projects
+            </a>
+
+        </div>
+
+        <!-- Profile photograph -->
+
+        <img
+            src="profile.jpg"
+            alt="Umesh Kumar Ekka"
+            class="profile-image"
+        >
 
     </section>
 
+
     <!-- About -->
+
     <section class="about" id="about">
 
         <h2>About Me</h2>
 
         <p>
-            Hello! I'm Umesh Kumar Ekka, a Computer Science and
-            Engineering graduate from Guru Ghasidas Vishwavidyalaya.
+            I am Umesh Kumar Ekka, a Computer Science graduate
+            from Guru Ghasidas Vishwavidyalaya, Bilaspur.
 
-            I am interested in understanding computer systems,
-            programming, algorithms and modern technologies.
+            My interests include Computer Science fundamentals,
+            programming, algorithms, operating systems,
+            computer networks and artificial intelligence.
 
-            I enjoy learning new concepts and building projects
-            that improve my technical knowledge.
+            I believe in continuous learning and improving
+            my understanding of technology.
         </p>
 
     </section>
 
+
+    <!-- Education -->
+
+    <section id="education">
+
+        <h2>Education</h2>
+
+        <div class="education-card">
+
+            <h3>Bachelor of Technology (B.Tech)</h3>
+
+            <p>Information Technology</p>
+
+            <p>Guru Ghasidas Vishwavidyalaya, Bilaspur</p>
+
+            <p>2022 – 2026</p>
+
+        </div>
+
+    </section>
+
+
     <!-- Skills -->
+
     <section id="skills">
 
         <h2>Technical Skills</h2>
 
         <div class="skills">
+
             <span>C</span>
             <span>C++</span>
             <span>Python</span>
@@ -238,14 +373,18 @@
             <span>CSS</span>
             <span>JavaScript</span>
             <span>Data Structures</span>
+            <span>Algorithms</span>
             <span>DBMS</span>
             <span>Operating Systems</span>
             <span>Computer Networks</span>
+
         </div>
 
     </section>
 
+
     <!-- Projects -->
+
     <section id="projects">
 
         <h2>My Projects</h2>
@@ -253,65 +392,78 @@
         <div class="projects">
 
             <div class="project-card">
-                <h3>Portfolio Website</h3>
+
+                <h3>Personal Portfolio</h3>
 
                 <p>
                     A personal portfolio website developed
                     using HTML and CSS.
                 </p>
 
-                <a href="https://github.com/" target="_blank">
-                    View Project →
+                <a href="https://github.com/umeshekka"
+                   target="_blank">
+                    View on GitHub →
                 </a>
+
             </div>
 
+
             <div class="project-card">
+
                 <h3>Project Two</h3>
 
                 <p>
-                    Add a description of your second
-                    programming or academic project here.
+                    Add your second academic or programming
+                    project description here.
                 </p>
 
-                <a href="https://github.com/" target="_blank">
-                    View Project →
+                <a href="https://github.com/umeshekka"
+                   target="_blank">
+                    View on GitHub →
                 </a>
+
             </div>
 
+
             <div class="project-card">
+
                 <h3>Project Three</h3>
 
                 <p>
-                    Add a description of your third
-                    programming or academic project here.
+                    Add your third academic or programming
+                    project description here.
                 </p>
 
-                <a href="https://github.com/" target="_blank">
-                    View Project →
+                <a href="https://github.com/umeshekka"
+                   target="_blank">
+                    View on GitHub →
                 </a>
+
             </div>
 
         </div>
 
     </section>
 
+
     <!-- Contact -->
+
     <section class="contact" id="contact">
 
         <h2>Contact Me</h2>
 
         <p>
             Email:
-            <a href="mailto:your-email@example.com">
-                your-email@example.com
+            <a href="mailto:YOUR_EMAIL@example.com">
+                YOUR_EMAIL@example.com
             </a>
         </p>
 
         <p>
             GitHub:
-            <a href="https://github.com/yourusername"
+            <a href="https://github.com/umeshekka"
                target="_blank">
-                My GitHub Profile
+                github.com/umeshekka
             </a>
         </p>
 
@@ -319,14 +471,21 @@
             LinkedIn:
             <a href="https://www.linkedin.com/"
                target="_blank">
-                My LinkedIn Profile
+                LinkedIn Profile
             </a>
         </p>
 
     </section>
 
+
+    <!-- Footer -->
+
     <footer>
-        <p>© 2026 Umesh Kumar Ekka. All Rights Reserved.</p>
+
+        <p>
+            © 2026 Umesh Kumar Ekka. All Rights Reserved.
+        </p>
+
     </footer>
 
 </body>
